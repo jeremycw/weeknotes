@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a73e8" />
+  <meta name="description" content="A simple weekly todo list. One list per calendar week, swipe to switch weeks." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Weeknotes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="prev" class="nav-btn" aria-label="Previous week">&#8249;</button>
+    <div class="week-info">
+      <div id="weekLabel" class="week-label">Week</div>
+      <div id="weekRange" class="week-range"></div>
+    </div>
+    <button id="next" class="nav-btn" aria-label="Next week">&#8250;</button>
+  </header>
+
+  <main class="content">
+    <form id="addForm" class="add-form" autocomplete="off">
+      <input id="addInput" class="add-input" type="text" placeholder="Add a task for this week…" maxlength="200" />
+      <button id="addBtn" class="add-btn" type="submit" aria-label="Add task">+</button>
+    </form>
+
+    <ul id="list" class="list"></ul>
+
+    <p id="empty" class="empty hidden">Nothing here yet. Add your first task above.</p>
+  </main>
+
+  <footer class="statusbar">
+    <span id="count" class="count"></span>
+    <button id="thisWeek" class="link-btn" type="button">This week</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
