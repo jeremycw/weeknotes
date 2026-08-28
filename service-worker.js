@@ -1,4 +1,4 @@
-var CACHE = "weeknotes-v1";
+var CACHE = "weeknotes-v3";
 var FILES = [
   ".",
   "index.html",

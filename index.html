@@ -11,30 +11,60 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <button id="prev" class="nav-btn" aria-label="Previous week">&#8249;</button>
-    <div class="week-info">
-      <div id="weekLabel" class="week-label">Week</div>
-      <div id="weekRange" class="week-range"></div>
-    </div>
-    <button id="next" class="nav-btn" aria-label="Next week">&#8250;</button>
-  </header>
+  <!-- Todos view -->
+  <div id="todosView" class="view">
+    <header class="topbar">
+      <button id="prev" class="nav-btn" aria-label="Previous week">&#8249;</button>
+      <div class="week-info">
+        <div id="weekLabel" class="week-label">Week</div>
+        <div id="weekRange" class="week-range"></div>
+      </div>
+      <button id="next" class="nav-btn" aria-label="Next week">&#8250;</button>
+    </header>
 
-  <main class="content">
-    <form id="addForm" class="add-form" autocomplete="off">
-      <input id="addInput" class="add-input" type="text" placeholder="Add a task for this week…" maxlength="200" />
-      <button id="addBtn" class="add-btn" type="submit" aria-label="Add task">+</button>
-    </form>
+    <main id="todosContent" class="content">
+      <form id="addForm" class="add-form" autocomplete="off">
+        <input id="addInput" class="add-input" type="text" placeholder="Add a task for this week…" maxlength="200" />
+        <button id="addBtn" class="add-btn" type="submit" aria-label="Add task">+</button>
+      </form>
 
-    <ul id="list" class="list"></ul>
+      <ul id="list" class="list"></ul>
 
-    <p id="empty" class="empty hidden">Nothing here yet. Add your first task above.</p>
-  </main>
+      <p id="empty" class="empty hidden">Nothing here yet. Add your first task above.</p>
+    </main>
 
-  <footer class="statusbar">
-    <span id="count" class="count"></span>
-    <button id="thisWeek" class="link-btn" type="button">This week</button>
-  </footer>
+    <footer class="statusbar">
+      <span id="count" class="count"></span>
+      <button id="thisWeek" class="link-btn" type="button">This week</button>
+    </footer>
+  </div>
+
+  <!-- Notes view -->
+  <div id="notesView" class="view hidden">
+    <header class="topbar topbar--center">
+      <div class="week-info">
+        <div class="week-label">Notes</div>
+        <div class="week-range">Plain notes — no week</div>
+      </div>
+    </header>
+
+    <main id="notesContent" class="content">
+      <form id="notesAddForm" class="add-form" autocomplete="off">
+        <textarea id="notesAddInput" class="add-textarea" rows="3" placeholder="Add a note…" maxlength="2000"></textarea>
+        <button id="notesAddBtn" class="add-btn" type="submit" aria-label="Add note">+</button>
+      </form>
+      <p class="hint">Enter for new line · Ctrl+Enter or tap + to save</p>
+
+      <ul id="notesList" class="list"></ul>
+
+      <p id="notesEmpty" class="empty hidden">No notes yet. Add one above.</p>
+    </main>
+  </div>
+
+  <nav id="tabBar" class="tabbar" aria-label="Main">
+    <button data-view="todos" class="tab-btn" aria-label="Todos" aria-current="page"><span aria-hidden="true" class="tab-icon">✅</span><span class="tab-label">Todos</span></button>
+    <button data-view="notes" class="tab-btn" aria-label="Notes"><span aria-hidden="true" class="tab-icon">📝</span><span class="tab-label">Notes</span></button>
+  </nav>
 
   <script src="app.js"></script>
 </body>
